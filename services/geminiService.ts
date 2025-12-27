@@ -31,33 +31,59 @@ Discard any output that hallunicates additional limbs, hair extensions,
 or altered facial structures. Return only the sanitized sprite.`
 };
 
+const PIXEL_HARMONIZER = {
+  PALETTE_ANCHOR: `
+[HARMONIZER: PALETTE_ANCHOR]
+Extract the exact hex codes of the character's skin, hair, and existing equipment. 
+New assets MUST use this specific color palette.`,
+
+  SHADING_COHESION: `
+[HARMONIZER: SHADING_COHESION]
+Apply shading using the same ramp-logic as the source. 
+If the source uses hue-shifting for shadows (e.g., Yellow highlight -> Purple shadow), 
+the new outfit MUST follow this mathematical color ramp.`,
+
+  CONTRAST_LOCK: `
+[HARMONIZER: CONTRAST_LOCK]
+Do not introduce high-contrast noise. Maintain the same saturation levels 
+as the source sprite. No neon colors unless explicitly requested and coherent.`
+};
+
 export async function generateOutfit(
   baseSpriteBase64: string,
   prompt: string,
   category: string,
   mode: ForgeMode = ForgeMode.DRAFT
 ): Promise<string> {
-  const modelName = mode === ForgeMode.MASTER ? 'gemini-3-pro-image-preview' : 'gemini-2.5-flash-image';
+  // Siempre usar la llave más reciente disponible en el entorno
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const modelName = mode === ForgeMode.MASTER ? 'gemini-3-pro-image-preview' : 'gemini-2.5-flash-image';
+  
   const base64Data = baseSpriteBase64.split(',')[1];
   
   const systemPrompt = `
-You are the PIXELGUARD™ Deterministic Engine v0.1.
-Your primary directive is CHARACTER_ANCHORING.
+You are the SPRITEFORGE INDUSTRIAL ENGINE v0.2.
+Your primary directive is DETERMINISTIC_SYNTHESIS.
 
-SYSTEM_MODULES_ACTIVE:
+[MODULES_ACTIVE: PIXELGUARD™ v0.1]
 ${PIXELGUARD_CORE.BASE_MASK_EXTRACTOR}
 ${PIXELGUARD_CORE.CONTOUR_HASH}
 ${PIXELGUARD_CORE.CONTOUR_COMPARATOR}
 ${PIXELGUARD_CORE.STRICT_PIXEL_RULES}
 ${PIXELGUARD_CORE.OUTPUT_GATE}
 
-OUTFIT_SPECIFICATION:
-- Replace clothing within the character's volume.
-- Theme: ${category}
-- Details: ${prompt}
+[MODULES_ACTIVE: PIXEL_HARMONIZER v0.1]
+${PIXEL_HARMONIZER.PALETTE_ANCHOR}
+${PIXEL_HARMONIZER.SHADING_COHESION}
+${PIXEL_HARMONIZER.CONTRAST_LOCK}
 
-[OUTPUT: ONE PNG, TRANSPARENT BG, NO TEXT, NO EXPLANATION]
+[OUTFIT_TASK]
+- Category: ${category}
+- Instructions: ${prompt}
+- Ensure 100% silhouette parity.
+- Ensure 100% palette harmony.
+
+[OUTPUT: ONE PNG, TRANSPARENT BG, PIXEL-ART ONLY, NO METADATA]
 `;
 
   try {
@@ -66,7 +92,7 @@ OUTFIT_SPECIFICATION:
       contents: {
         parts: [
           { inlineData: { data: base64Data, mimeType: 'image/png' } },
-          { text: `EXECUTE_FORGE: ${prompt}` },
+          { text: `FORGE_EXECUTION_COMMAND: Integrate ${prompt} into the locked silhouette.` },
         ],
       },
       config: {
@@ -92,8 +118,8 @@ OUTFIT_SPECIFICATION:
 
     if (!generatedImage) throw new Error("Verification failed: PIXELGUARD_GATE rejected output.");
     return generatedImage;
-  } catch (error) {
-    console.error("PIXELGUARD Engine Error:", error);
+  } catch (error: any) {
+    // Relanzar el error para que Forge.tsx pueda manejar códigos 429
     throw error;
   }
 }

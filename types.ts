@@ -1,16 +1,26 @@
 
-export interface SpriteAsset {
+export interface Character {
   id: string;
-  url: string;
-  prompt: string;
-  timestamp: number;
+  name: string;
+  baseSpriteUrl: string;
+  createdAt: number;
 }
 
-export interface ForgeState {
-  baseSprite: string | null;
-  history: SpriteAsset[];
-  isGenerating: boolean;
-  error: string | null;
+export interface SpriteVersion {
+  id: string;
+  characterId: string;
+  parentVersionId: string | null;
+  url: string;
+  prompt: string;
+  mode: string;
+  contourHash: string;
+  createdAt: number;
+}
+
+export interface Palette {
+  id: string;
+  characterId: string;
+  colors: string[]; // Hex codes
 }
 
 export enum OutfitCategory {
