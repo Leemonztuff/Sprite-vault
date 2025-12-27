@@ -1,0 +1,7 @@
+{
+  "name": "SpriteForge AI",
+  "description": "A professional-grade sprite outfit generator that evolves character designs while maintaining strict anatomical and style consistency using Gemini 2.5 Flash Image.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

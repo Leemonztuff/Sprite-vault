@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpriteForge AI | Professional RPG Character Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+      
+      :root {
+        --indigo-500: #6366f1;
+        --violet-600: #7c3aed;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #020617;
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      .pixel-art {
+        image-rendering: pixelated;
+      }
+
+      .forge-gradient {
+        background: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #020617 80%);
+      }
+
+      .sidebar-glass {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(20px);
+      }
+
+      .scroll-custom::-webkit-scrollbar {
+        width: 4px;
+      }
+      .scroll-custom::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .scroll-custom::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 10px;
+      }
+      .scroll-custom::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+
+      @keyframes gradient-slow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .animate-gradient-slow {
+        animation: gradient-slow 6s ease infinite;
+      }
+
+      .drop-shadow-forge {
+        filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
